@@ -1,0 +1,63 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "kind": "library",
+  "tagline": "Eye tracking with the webcam you already own.",
+  "summary": "MindAttic.Webcam works out where on the screen a person is looking using an ordinary webcam or a phone's front camera, and streams that gaze point about thirty times a second to web pages, Unity games and Unreal games.",
+  "pitchTitle": "Where is this person looking?",
+  "pitch": [
+    "Eye tracking usually means special hardware. MindAttic.Webcam needs none. It finds the irises and the eye corners in an ordinary camera feed, runs a short nine-dot calibration, and from then on reports a smoothed gaze point across the screen about thirty times a second.",
+    "It works in three places from one design. In the browser, the TypeScript library runs the camera, tracking and calibration entirely in the page. For Unity and Unreal, a small local bridge relays gaze from a tracker page, on the same computer or on a phone over Wi-Fi, to the game, which draws its own calibration targets. Any other engine can join: the wire format is a handful of JSON messages.",
+    "Privacy is built into the shape of it. Video never leaves the device that owns the camera; only the gaze point is sent on, and the bridge relays only on your own network.",
+    "Beyond gaze, the same camera and face model drive optional monitors for presence, head pose and exam integrity. They report observable behaviour for a human to review, and they never claim to detect emotion or deception."
+  ],
+  "audience": [
+    { "title": "Game developers", "text": "Add gaze as an input to Unity, Unreal or browser games with a webcam or phone instead of dedicated hardware." },
+    { "title": "Web developers", "text": "Drop gaze, presence and head-pose signals into a page with a few lines of TypeScript." },
+    { "title": "Researchers and UX teams", "text": "See which region of a screen holds attention, with an accuracy check that reports the error in pixels." },
+    { "title": "Online exam and interview tools", "text": "Record presence and look-away events as a reviewable stream, with no video leaving the device." }
+  ],
+  "features": [
+    { "title": "No special hardware", "text": "An ordinary webcam or a phone's front camera. Face and iris landmarks come from Google's MediaPipe Face Landmarker; smoothing is the One Euro filter." },
+    { "title": "Fast calibration", "text": "`runCalibration` shows nine dots for about fifteen seconds, and the result is saved in `localStorage` for the next visit." },
+    { "title": "Swap the gaze source", "text": "`EyeTracker`, `RemoteGazeSource` (a phone or another window over WebSocket) and `MouseGazeSource` are all a `GazeSource`, so the rest of your code never changes." },
+    { "title": "Unity and Unreal clients", "text": "A UPM package and an Unreal plugin connect to the bridge at `ws://localhost:8787/gaze`, draw calibration targets and read gaze samples." },
+    { "title": "A local bridge", "text": "`npm run bridge` serves the pages, relays gaze between trackers and displays over HTTP and WebSocket, adds TLS for phones, and can mount a game build at the same address." },
+    { "title": "Presence monitoring", "text": "`PresenceMonitor` reports face count, absence, a second face, whether the same person stays throughout, and lighting and framing warnings." },
+    { "title": "Head pose without calibration", "text": "`HeadPoseMonitor` reports on-screen, left, right, up or down with dwell times, and annotates short glances as thinking." },
+    { "title": "An integrity event stream", "text": "`IntegrityMonitor` merges everything into one `{type, start, end, confidence, summary}` stream with a reading-pattern detector, for a human reviewer." },
+    { "title": "A gaze lab to try it all", "text": "`npm start` opens a three.js lab with calibration, an accuracy check, phone and mouse modes, and a synthetic face that runs every module with no camera." }
+  ],
+  "stepsTitle": "From camera to gaze point",
+  "steps": [
+    { "title": "Start the camera", "text": "Allow the webcam, or open the tracker page on a phone on the same Wi-Fi." },
+    { "title": "Calibrate", "text": "Look at each of nine dots until it fills." },
+    { "title": "Track", "text": "Gaze events arrive with `x` and `y` from 0 to 1 across the viewport and a confidence value." },
+    { "title": "Check accuracy", "text": "Eight fresh targets report the average error in pixels so you know what to design for." }
+  ],
+  "quickstart": {
+    "title": "Open the gaze lab",
+    "text": "Builds the library, starts the bridge and opens the lab at `http://localhost:8787/demo/`.",
+    "lang": "powershell",
+    "code": "git clone https://github.com/mindattic/MindAttic.Webcam.git\ncd MindAttic.Webcam\nnpm install\nnpm start"
+  },
+  "stack": ["TypeScript", "MediaPipe", "WebSocket", "three.js", "Unity", "Unreal Engine", "Vitest"],
+  "ecosystem": {
+    "text": [
+      "MindAttic.Webcam is the family's camera layer. MindPuck, a game where you push a puck with your eyes, is built on it for the web, Unity and Unreal, and Gadfly's exam room uses its integrity stream for a reviewer to read.",
+      "It was formerly MindAttic.EyeTracker; the `@mindattic/eyetracker` compatibility package and the older browser bundle name still work."
+    ],
+    "related": [
+      { "name": "MindPuck.Web", "text": "The canonical gaze-controlled game" },
+      { "name": "MindPuck.Unity", "text": "The Unity port, using the UPM client" },
+      { "name": "MindPuck.Unreal", "text": "The Unreal port, using the plugin" },
+      { "name": "Gadfly", "text": "Uses the integrity stream in its exam room" }
+    ]
+  },
+  "status": {
+    "stage": "Feature-complete",
+    "headline": "Every automated check is green; next, a real person and a real camera",
+    "text": "The library, bridge, tracker page, gaze lab, Unity and Unreal clients and all three monitors are built, and the unit tests drive the whole pipeline with a synthetic face. The milestone is a real person moving MindPuck's puck to the goal with their own camera, plus the licence and third-party notices that make the library redistributable.",
+    "milestone": "MindPuck real-eye verification, shared with the three MindPuck games."
+  },
+  "callToAction": "Turn any webcam into an eye tracker"
+}
