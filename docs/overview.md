@@ -171,3 +171,7 @@ bridge only relays on your own network.
 Face and iris landmarks come from Google's
 [MediaPipe Face Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker).
 Smoothing is the [One Euro filter](https://gery.casiez.net/1euro/) by Casiez, Roussel and Vogel.
+
+## Scope
+
+The complete product, every epic, feature and story built or still to build, is written down in [SPEC.md](SPEC.md); the current finish line is [RELEASE.md](RELEASE.md).
