@@ -10,6 +10,8 @@ status: living
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+In `docs/ECOSYSTEM.md` this is a **platform** repo: it owns **webcam face and gaze signals**, reused by every app that watches.
+
 MindAttic.Webcam is webcam eye tracking and face monitoring with no special hardware: an ordinary webcam or a phone's
 front camera tells an app where on the screen a person is looking and whether they are present. One camera and one
 MediaPipe face model feed every module (eye tracking, presence, head pose, integrity), and one bridge carries gaze to
@@ -104,6 +106,8 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 - Third-party terms travel with the code (ET-LAW-5). About 30 gaze points a second on an ordinary laptop.
 
 ## 6. Interfaces and dependencies
+**Platform it relies on (docs/ECOSYSTEM.md):** MindAttic.Agency, MindAttic.Tickets. Consumers: Gadfly and MindPuck.Web.
+
 - Uses: @mediapipe/tasks-vision 1.2.3 and the face_landmarker model (Apache-2.0), Node for the bridge.
 - Used by: MindPuck.Web, MindPuck.Unity, MindPuck.Unreal (through the bridge, `docs/PROTOCOL.md`), Gadfly (browser
   modules and `toHubEvent`).
@@ -118,3 +122,4 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from README, BIBLE, RELEASE, code and the ticket history; the Gadfly extensions deferred by the reset (ET-T18..T28) return as MS-129 stories | MAT-T382 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 1 renamed, 0 buckets, 4 requires added, 0 platform re-points | MAT-T466 |
