@@ -122,4 +122,4 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from README, BIBLE, RELEASE, code and the ticket history; the Gadfly extensions deferred by the reset (ET-T18..T28) return as MS-129 stories | MAT-T382 |
-| 2026-11-30 | MAT-T462 source-to-sea pass: 1 renamed, 0 buckets, 4 requires added, 0 platform re-points | MAT-T466 |
+| 2026-11-30 | MAT-T462 single-source pass: 1 renamed, 0 buckets, 4 requires added, 0 platform re-points | MAT-T466 |
