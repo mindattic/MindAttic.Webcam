@@ -7,6 +7,25 @@ export type { WebcamFrame } from './types.js';
 export type WebcamFrameHandler = (frame: WebcamFrame) => void;
 export type CameraPermission = 'granted' | 'denied' | 'prompt' | 'unknown';
 
+// MediaPipe's tasks-vision 1.2.3 has no public option to turn off its own usage-metrics reporting
+// (TaskRunnerOptions only takes baseOptions): every FaceLandmarker periodically POSTs performance
+// stats to Google's odml.pa.googleapis.com, even with the wasm and model files served locally.
+// MediaPipe's own logger gives up for the rest of the session after one failed send, so blocking
+// just that one host keeps the model and wasm fetches (and everything else the page does) working
+// while silently killing the metrics call before it reaches the network.
+const MEDIAPIPE_TELEMETRY_HOST = 'odml.pa.googleapis.com';
+let telemetryBlocked = false;
+function blockMediaPipeTelemetry(): void {
+  if (telemetryBlocked || typeof fetch !== 'function') return;
+  telemetryBlocked = true;
+  const original = fetch;
+  globalThis.fetch = ((input: RequestInfo | URL, init?: RequestInit) => {
+    const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+    if (url.includes(MEDIAPIPE_TELEMETRY_HOST)) return Promise.reject(new Error('blocked: MediaPipe telemetry'));
+    return original(input, init);
+  }) as typeof fetch;
+}
+
 /**
  * The webcam core: device selection, permission, the frame loop and ONE shared MediaPipe
  * FaceLandmarker. Modules (eye tracking, presence, head pose, integrity) subscribe to it and get
@@ -132,6 +151,7 @@ export class WebcamCore {
     this.video = video;
     await video.play();
 
+    blockMediaPipeTelemetry();
     const vision = await import('@mediapipe/tasks-vision');
     const fileset = await vision.FilesetResolver.forVisionTasks(o.wasmBaseUrl);
     const create = (delegate: 'GPU' | 'CPU') =>
