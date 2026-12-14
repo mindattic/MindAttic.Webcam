@@ -19,8 +19,8 @@ export interface WebcamEvent {
 
 /**
  * How much a reviewer should read into an event. `quality` is about the setup (lighting, framing)
- * and is for the student, `annotation` is context that explains behaviour as normal (a glance up
- * while thinking), `integrity` is something a reviewer may want to look at. Never an accusation.
+ * and is for the student, `annotation` is context that marks behaviour as unremarkable (a brief
+ * look away), `integrity` is something a reviewer may want to look at. Never an accusation.
  */
 export type EventCategory = 'quality' | 'annotation' | 'integrity';
 

@@ -320,7 +320,7 @@ export class HeadPoseMonitor extends Emitter<HeadPoseEvents> {
     if (!off) return;
     const region = this.region as Exclude<GazeRegion, 'on-screen'>;
     if (thinking) {
-      // Brief looks off-screen are annotated as normal thinking behaviour; they are never flagged.
+      // Brief looks off-screen are annotated as unremarkable; they are never flagged.
       this.emit('event', {
         type: 'thinking-glance',
         category: 'annotation',
@@ -329,7 +329,8 @@ export class HeadPoseMonitor extends Emitter<HeadPoseEvents> {
         start: this.epoch(seg.start),
         end: this.epoch(seg.end),
         confidence: 0.6,
-        summary: `Looked ${WORDS[region]} for ${spoken(dwellMs)}, a short glance of the kind people make while thinking. Not a concern on its own.`,
+        // Neutral wording (ET-T29): no verified source supports reading a brief look away as thinking.
+        summary: `A brief look ${WORDS[region]}, away from the screen (${spoken(dwellMs)}). Not a concern on its own.`,
       });
     } else if (dwellMs >= o.sustainedMs) {
       this.emit('event', {
