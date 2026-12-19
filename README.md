@@ -1,6 +1,10 @@
 <!-- mindattic:readme-pointer v1 | Generated from MindAttic.Agency/shared/readme-pointer (MAT-T355). The documentation lives on the MindAttic wiki; this repo's former README is docs/overview.md, which the wiki uses as its front page. Edit docs/, not this file. -->
 # MindAttic.Webcam
 
+<!-- mindattic:showcase -->
+**[&#9654; Watch the tour and see screenshots on mindattic.com](https://mindattic.com/projects/mindattic-webcam/)**
+<!-- /mindattic:showcase -->
+
 Webcam eye tracking (iris + eye-white landmarks to an on-screen gaze point) for the web, Unity and Unreal
 
 ## [Read the documentation &rarr;](https://mindattic.com/wiki/docs/index.php?title=MindAttic.Webcam)
